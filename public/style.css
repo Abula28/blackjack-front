@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000000;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.buttonWrapper {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  button {
+    padding: 14px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 16px;
+    border: none;
+
+    &.restart {
+      display: none;
+    }
+  }
+}
