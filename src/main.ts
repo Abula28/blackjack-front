@@ -27,10 +27,48 @@ import { Deck } from "./Deck";
   const playerContainer = new Container();
   const dealerContainer = new Container();
 
+  app.stage.addChild(dealerContainer);
+  app.stage.addChild(playerContainer);
+
   const playerCards = [deck.draw(), deck.draw()];
   const dealerCards = [deck.draw(), deck.draw()];
 
   let isStay = false;
+  const animatedCards = new WeakSet<Card>();
+
+  const animateCard = (
+    card: Card,
+    targetX: number,
+    targetY: number,
+    delay: number = 0
+  ) => {
+    const startY = -400;
+
+    card.position.set(targetX, startY);
+    card.scale.set(0);
+    card.alpha = 0;
+
+    setTimeout(() => {
+      const duration = 400;
+      const startTime = Date.now();
+
+      const animate = () => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        card.position.y = startY + (targetY - startY) * eased;
+        card.scale.set(3 * eased);
+        card.alpha = eased;
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+      };
+
+      animate();
+    }, delay);
+  };
 
   hitBtn?.addEventListener("click", () => {
     if (isStay) return;
@@ -46,6 +84,15 @@ import { Deck } from "./Deck";
   });
 
   restartBtn?.addEventListener("click", () => window.location.reload());
+
+  playerContainer.position.set(
+    app.screen.width / 2,
+    app.screen.height / 2 + 200
+  );
+  dealerContainer.position.set(
+    app.screen.width / 2,
+    app.screen.height / 2 - 200
+  );
 
   drawPlayerCards();
   drawDealerCards();
@@ -64,18 +111,26 @@ import { Deck } from "./Deck";
   function drawDealerCards() {
     dealerContainer.removeChildren();
 
+    const cardSpacing = 150;
+    const numCards = isStay ? dealerCards.length : 2;
+    const totalWidth = (numCards - 1) * cardSpacing;
+    const startX = -totalWidth / 2;
+
     if (!isStay) {
       const [firstCard] = dealerCards;
       dealerContainer.addChild(firstCard);
-      firstCard.position.set(0, 0);
+      firstCard.anchor.set(0.5, 0.5);
+      firstCard.position.set(startX, 0);
 
       const back = deckOfCards.getOneCard();
-      back.position.set(150, 0);
+      back.anchor.set(0.5, 0.5);
+      back.position.set(startX + cardSpacing, 0);
       dealerContainer.addChild(back);
     } else {
       dealerCards.forEach((card, i) => {
         dealerContainer.addChild(card);
-        card.position.set(i * 150, 0);
+        card.anchor.set(0.5, 0.5);
+        card.position.set(startX + i * cardSpacing, 0);
       });
     }
 
@@ -85,28 +140,33 @@ import { Deck } from "./Deck";
       ).toString(),
       style: { fill: "white", fontSize: 28 },
     });
-    scoreText.position.set(
-      dealerContainer.width / 2 - scoreText.width / 2,
-      -50,
-    );
+    scoreText.position.set(-scoreText.width / 2, -180);
     dealerContainer.addChild(scoreText);
 
-    dealerContainer.pivot.set(
-      dealerContainer.width / 2,
-      dealerContainer.height / 2,
-    );
-    dealerContainer.position.set(
-      app.screen.width / 2,
-      app.screen.height / 2 - 200,
-    );
-    app.stage.addChild(dealerContainer);
+
   }
 
   function drawPlayerCards() {
     playerContainer.removeChildren();
+
+    const cardSpacing = 150;
+    const totalWidth = (playerCards.length - 1) * cardSpacing;
+    const startX = -totalWidth / 2;
+
     playerCards.forEach((card, i) => {
       playerContainer.addChild(card);
-      card.position.set(i * 150, 0);
+      const targetX = startX + i * cardSpacing;
+
+      card.anchor.set(0.5, 0.5);
+
+      if (!animatedCards.has(card)) {
+        animatedCards.add(card);
+        animateCard(card, targetX, 0, i * 100);
+      } else {
+        card.position.set(targetX, 0);
+        card.scale.set(3);
+        card.alpha = 1;
+      }
     });
 
     const score = calculateScore(playerCards);
@@ -114,21 +174,10 @@ import { Deck } from "./Deck";
       text: score.toString(),
       style: { fill: "white", fontSize: 28 },
     });
-    scoreText.position.set(
-      playerContainer.width / 2 - scoreText.width / 2,
-      -50,
-    );
+    scoreText.position.set(-scoreText.width / 2, 120);
     playerContainer.addChild(scoreText);
 
-    playerContainer.pivot.set(
-      playerContainer.width / 2,
-      playerContainer.height / 2,
-    );
-    playerContainer.position.set(
-      app.screen.width / 2,
-      app.screen.height / 2 + 200,
-    );
-    app.stage.addChild(playerContainer);
+
 
     if (checkBlackjack(playerCards) && !checkBlackjack(dealerCards)) {
       showResult("Blackjack! You win!", "green");
