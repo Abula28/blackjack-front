@@ -4,12 +4,12 @@ A web-based Blackjack game built with PixiJS and TypeScript.
 
 ## Features
 
-- 🎮 Interactive Blackjack gameplay
-- 🎴 Full deck of 52 cards with visual card graphics
-- 🤖 Dealer AI that follows standard Blackjack rules (hits until 17)
-- 🎯 Automatic score calculation with proper Ace handling (1 or 11)
-- 🏆 Blackjack detection and win/loss logic
-- 🎨 Beautiful card graphics rendered with PixiJS
+- Interactive Blackjack gameplay
+- Full deck of 52 cards with visual card graphics
+- Dealer AI that follows standard Blackjack rules (hits until 17)
+- Automatic score calculation with proper Ace handling (1 or 11)
+- Blackjack detection and win/loss logic
+- Beautiful card graphics rendered with PixiJS
 
 ## Technologies
 
@@ -43,7 +43,7 @@ Start the development server:
 npm run dev
 ```
 
-The game will be available at `http://localhost:5173`
+The game will be available at `http://localhost:8080`
 
 ### Building
 
@@ -110,7 +110,4 @@ blackjack-front/
 - `npm run build` - Build for production (runs lint, TypeScript check, and Vite build)
 - `npm run lint` - Run ESLint
 
-## License
-
-Private project
 
