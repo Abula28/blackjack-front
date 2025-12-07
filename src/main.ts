@@ -81,23 +81,23 @@ import { Deck } from "./Deck";
 
     const scoreText = new Text({
       text: calculateScore(
-        isStay ? dealerCards : dealerCards.slice(0, 1)
+        isStay ? dealerCards : dealerCards.slice(0, 1),
       ).toString(),
       style: { fill: "white", fontSize: 28 },
     });
     scoreText.position.set(
       dealerContainer.width / 2 - scoreText.width / 2,
-      -50
+      -50,
     );
     dealerContainer.addChild(scoreText);
 
     dealerContainer.pivot.set(
       dealerContainer.width / 2,
-      dealerContainer.height / 2
+      dealerContainer.height / 2,
     );
     dealerContainer.position.set(
       app.screen.width / 2,
-      app.screen.height / 2 - 200
+      app.screen.height / 2 - 200,
     );
     app.stage.addChild(dealerContainer);
   }
@@ -116,17 +116,17 @@ import { Deck } from "./Deck";
     });
     scoreText.position.set(
       playerContainer.width / 2 - scoreText.width / 2,
-      -50
+      -50,
     );
     playerContainer.addChild(scoreText);
 
     playerContainer.pivot.set(
       playerContainer.width / 2,
-      playerContainer.height / 2
+      playerContainer.height / 2,
     );
     playerContainer.position.set(
       app.screen.width / 2,
-      app.screen.height / 2 + 200
+      app.screen.height / 2 + 200,
     );
     app.stage.addChild(playerContainer);
 
@@ -206,7 +206,7 @@ import { Deck } from "./Deck";
     });
     winText.position.set(
       app.screen.width / 2 - winText.width / 2,
-      app.screen.height / 2 - winText.height / 2
+      app.screen.height / 2 - winText.height / 2,
     );
     app.stage.addChild(winText);
 
